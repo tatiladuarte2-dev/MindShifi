@@ -1,0 +1,15 @@
+{
+  "name": "MindShift",
+  "short_name": "MindShift",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#5b7cfa",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "160x160",
+      "type": "image/svg+xml"
+    }
+  ]
+}

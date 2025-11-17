@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindShift — Rotinas Emocionais Inteligentes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <img src="assets/logo.svg" alt="MindShift logo" class="logo" />
+      <div class="brand-texts">
+        <div class="brand">MindShift</div>
+        <div class="slogan">Micro-rotinas para o seu dia — 3 a 5 minutos</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="checkin-panel">
+      <h2>Check-in rápido (30s)</h2>
+      <form id="checkin-form">
+        <label>Como você está agora?</label>
+        <select id="feeling" aria-label="Como você está agora?">
+          <option value="calmo">Calmo</option>
+          <option value="tenso">Tenso</option>
+          <option value="ansioso">Ansioso</option>
+          <option value="triste">Triste</option>
+          <option value="desmotivado">Desmotivado</option>
+        </select>
+
+        <label>Nível de energia</label>
+        <input id="energy" type="range" min="0" max="10" value="5" aria-label="Nível de energia"/>
+
+        <label>Nível de estresse</label>
+        <input id="stress" type="range" min="0" max="10" value="5" aria-label="Nível de estresse"/>
+
+        <label>Situação atual</label>
+        <select id="situation">
+          <option value="trabalho">Trabalho/estudo</option>
+          <option value="relacionamento">Relacionamento</option>
+          <option value="social">Social</option>
+          <option value="saude">Saúde</option>
+          <option value="outro">Outro</option>
+        </select>
+
+        <button id="checkin-submit" type="submit">Criar minha micro-rotina</button>
+      </form>
+    </section>
+
+    <section class="panel" id="routine-panel" aria-live="polite">
+      <h2>Sua Rotina</h2>
+      <div id="routine-card" class="card hidden">
+        <h3 id="routine-title"></h3>
+        <p id="routine-desc"></p>
+        <div class="actions">
+          <button id="start-routine">Iniciar (3–5 min)</button>
+          <button id="save-diary">Salvar no diário</button>
+        </div>
+      </div>
+      <div id="no-routine">Faça um check-in para gerar uma rotina personalizada.</div>
+    </section>
+
+    <section class="panel" id="crisis-panel">
+      <h2>Modo Crise</h2>
+      <p>Quando precisar de calma imediata, use a ferramenta abaixo.</p>
+      <button id="crisis-btn" class="danger">Botão de Crise</button>
+    </section>
+
+    <section class="panel" id="diary-panel">
+      <h2>Diário Emocional</h2>
+      <div id="diary-list"></div>
+      <div class="diary-actions">
+        <button id="export-diary">Exportar diário (.json)</button>
+        <button id="clear-diary">Apagar diário</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Crisis modal -->
+  <div id="crisis-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h3>Respire com calma</h3>
+      <p>Vamos fazer um exercício de grounding: siga a voz e conte com a respiração.</p>
+      <div id="breath-visual">🔵</div>
+      <div class="modal-actions">
+        <button id="start-breath">Começar 60s</button>
+        <button id="close-crisis">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Routine player modal -->
+  <div id="player-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h3 id="player-title">Rotina</h3>
+      <p id="player-text"></p>
+      <div id="player-timer">00:00</div>
+      <div class="modal-actions">
+        <button id="player-pause">Pausar</button>
+        <button id="player-stop">Encerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>Made with ❤️ — MindShift (MVP). Dados salvos localmente no seu navegador. Versão local para testes.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
